@@ -5,7 +5,11 @@ export const metadata: Metadata = {
   title: "Ledger Live — Wallet",
   description: "Ledger-style hardware wallet companion",
   applicationName: "Ledger Wallet",
-  icons: { icon: "/icons/ledger-icon.png" },
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/icons/ledger-logo.png",
+    apple: "/icons/ledger-logo.png",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",

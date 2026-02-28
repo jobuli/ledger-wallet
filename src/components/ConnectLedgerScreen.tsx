@@ -1,8 +1,11 @@
 "use client";
 
 import { useCallback } from "react";
+import Image from "next/image";
 import { useLedger } from "@/context/LedgerContext";
 import { isWebBluetoothAvailable } from "@/lib/ledger";
+
+const LEDGER_LOGO = "/icons/ledger-logo.png";
 
 export function ConnectLedgerScreen() {
   const { connect, isConnecting, error } = useLedger();
@@ -16,9 +19,15 @@ export function ConnectLedgerScreen() {
   return (
     <div className="flex min-h-screen flex-col bg-black">
       <div className="flex flex-1 flex-col items-center justify-center px-6 pb-24">
-        <div className="mb-12 flex justify-center text-white">
-          <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#00d26a]/20 sm:h-24 sm:w-24">
-            <LedgerLogo className="h-10 w-10 text-[#00d26a] sm:h-12 sm:w-12" />
+        <div className="mb-12 flex justify-center">
+          <div className="relative h-20 w-20 sm:h-24 sm:w-24">
+            <Image
+              src={LEDGER_LOGO}
+              alt="Ledger"
+              width={96}
+              height={96}
+              className="h-full w-full object-contain"
+            />
           </div>
         </div>
         <h1 className="text-center text-xl font-semibold text-white sm:text-2xl">
@@ -63,13 +72,5 @@ export function ConnectLedgerScreen() {
         </p>
       </div>
     </div>
-  );
-}
-
-function LedgerLogo({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-      <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 22C6.486 22 2 17.514 2 12S6.486 2 12 2s10 4.486 10 10-4.486 10-10 10zm-1-17v4h2V5h-2zm0 6v6h2v-6h-2z" />
-    </svg>
   );
 }

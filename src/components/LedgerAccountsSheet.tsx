@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 import type { LedgerAccount } from "@/lib/ledger";
 import { formatUSD } from "@/lib/format";
 
@@ -76,12 +77,23 @@ export function LedgerAccountsSheet({
         aria-labelledby="ledger-accounts-sheet-title"
       >
         <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3">
-          <h2
-            id="ledger-accounts-sheet-title"
-            className="text-lg font-semibold text-white"
-          >
-            Ledger accounts
-          </h2>
+          <div className="flex items-center gap-2">
+            <div className="relative h-8 w-8 shrink-0">
+              <Image
+                src="/icons/ledger-logo.png"
+                alt=""
+                width={32}
+                height={32}
+                className="object-contain"
+              />
+            </div>
+            <h2
+              id="ledger-accounts-sheet-title"
+              className="text-lg font-semibold text-white"
+            >
+              Ledger accounts
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}
